@@ -62,10 +62,12 @@
       .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 48px; }
 
       /* ---------- Encabezado ---------- */
-      header { margin-bottom: 26px; }
+      header { margin-bottom: 0; }
       h1 {
         margin: 0;
-        font-size: clamp(2rem, 6vw, 3.1rem);
+        font-size: clamp(2.85rem, 12.4vw, 9rem);
+        white-space: nowrap;
+        text-align: center;
         font-weight: 900;
         letter-spacing: -0.02em;
         line-height: 1.02;
@@ -87,149 +89,14 @@
         max-width: 56ch;
       }
       .head-note { margin: 16px 0 0; font-size: 0.95rem; color: var(--ink-soft); }
-
-      /* ---------- Promoción -$30: franja delgada horizontal ---------- */
-      .promo {
-        position: relative;
-        overflow: hidden;
-        background: #030303;
-        color: #ffffff;
-        border-radius: 14px;
-        padding: 10px 14px;
-        margin-bottom: 22px;
-        text-align: center;
-        box-shadow: 0 8px 20px rgba(255, 20, 147, 0.18), 0 3px 10px rgba(0,0,0,0.3);
-        isolation: isolate;
+      .info-box {
+        margin-top: 38px;
+        padding: 20px 22px 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
       }
-      .promo-stage {
-        position: relative;
-        z-index: 2;
-        max-width: 980px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(8px, 2.5vw, 18px);
-        flex-wrap: nowrap;
-      }
-      /* Líneas diagonales rosas tipo velocidad en las esquinas */
-      .promo-speed {
-        position: absolute;
-        z-index: 0;
-        background: linear-gradient(90deg, #ff1493, #ff2ea6);
-        filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.65));
-        pointer-events: none;
-      }
-      .speed-tl1 { top: -14px; left: -42px; width: 150px; height: 16px; transform: rotate(-32deg); clip-path: polygon(0 12%, 100% 50%, 0 88%); }
-      .speed-tl2 { top: 6px; left: -52px; width: 120px; height: 11px; transform: rotate(-32deg); clip-path: polygon(0 10%, 100% 50%, 0 90%); }
-      .speed-tl3 { top: 22px; left: -62px; width: 90px; height: 8px; transform: rotate(-32deg); clip-path: polygon(0 8%, 100% 50%, 0 92%); opacity: 0.95; }
-      .speed-br1 { bottom: -10px; right: -38px; width: 160px; height: 17px; transform: rotate(-32deg); clip-path: polygon(100% 12%, 0 50%, 100% 88%); }
-      .speed-br2 { bottom: 10px; right: -48px; width: 130px; height: 11px; transform: rotate(-32deg); clip-path: polygon(100% 10%, 0 50%, 100% 90%); }
-      .speed-br3 { bottom: 26px; right: -58px; width: 95px; height: 8px; transform: rotate(-32deg); clip-path: polygon(100% 8%, 0 50%, 100% 92%); }
-      .speed-bl1 { bottom: -16px; left: -30px; width: 110px; height: 11px; transform: rotate(-32deg); clip-path: polygon(0 12%, 100% 50%, 0 88%); opacity: 0.9; }
-      .speed-tr1 { top: -6px; right: -56px; width: 90px; height: 8px; transform: rotate(-32deg); clip-path: polygon(100% 10%, 0 50%, 100% 90%); opacity: 0.75; }
-      /* Pastilla amarilla inclinada */
-      .promo-offer {
-        position: relative;
-        z-index: 3;
-        flex: none;
-        display: inline-block;
-        transform: rotate(-2deg) skewX(-4deg);
-        background: linear-gradient(180deg, #fff700 0%, #ffea00 55%, #ffd900 100%);
-        color: #050505;
-        font-size: clamp(0.72rem, 2.8vw, 1.05rem);
-        font-weight: 900;
-        font-style: italic;
-        letter-spacing: -0.015em;
-        line-height: 1;
-        text-transform: uppercase;
-        white-space: nowrap;
-        padding: 7px 12px 8px;
-        border-radius: 7px 13px 13px 7px;
-        box-shadow:
-          0 2px 0 rgba(0,0,0,0.92),
-          0 5px 12px rgba(255, 234, 0, 0.25),
-          0 5px 14px rgba(255, 20, 147, 0.3),
-          inset 0 1px 0 rgba(255,255,255,0.75);
-      }
-      /* -$30 en la franja: compacto, blanco con 3D y sombra rosa */
-      .promo-big {
-        position: relative;
-        z-index: 2;
-        flex: none;
-        display: block;
-        margin: 0;
-        font-size: clamp(1.9rem, 7.5vw, 3rem);
-        font-weight: 900;
-        font-style: italic;
-        letter-spacing: -0.045em;
-        line-height: 0.95;
-        white-space: nowrap;
-        color: #ffffff;
-        transform: rotate(-1deg) skewX(-3deg);
-        -webkit-text-stroke: 1.5px #050505;
-        paint-order: stroke fill;
-        text-shadow:
-          2px 2px 0 #050505,
-          3px 3px 0 #ff1493,
-          5px 5px 0 #e6007e,
-          7px 7px 0 #b80062,
-          8px 10px 16px rgba(0,0,0,0.8),
-          0 0 14px rgba(255, 20, 147, 0.35);
-      }
-      /* Pastilla rosa de la franja */
-      .promo-catalog {
-        position: relative;
-        z-index: 3;
-        flex: none;
-        display: inline-block;
-        width: auto;
-        transform: rotate(-1deg) skewX(-3deg);
-        background: linear-gradient(180deg, #ff4db8 0%, #ff1493 52%, #e6007e 100%);
-        color: #ffffff;
-        font-size: clamp(0.72rem, 2.8vw, 1.05rem);
-        font-weight: 900;
-        font-style: italic;
-        letter-spacing: 0.01em;
-        line-height: 1.05;
-        text-transform: uppercase;
-        white-space: nowrap;
-        padding: 7px 13px 8px;
-        border-radius: 999px;
-        box-shadow:
-          0 3px 0 #8f0054,
-          0 7px 14px rgba(255, 20, 147, 0.35),
-          inset 0 1px 0 rgba(255,255,255,0.45),
-          inset 0 -2px 0 rgba(120,0,70,0.35);
-        text-shadow: 0 1px 0 rgba(140,0,80,0.45);
-      }
-      .promo-swoosh { display: none; }
-      /* Destellos amarillos a los lados de la pastilla amarilla */
-      .promo-burst {
-        position: absolute;
-        z-index: 3;
-        background: #ffea00;
-        filter: drop-shadow(0 0 9px rgba(255, 234, 0, 0.75));
-        pointer-events: none;
-      }
-      .burst-l1 { left: 1.5%; top: 8px; width: 22px; height: 11px; clip-path: polygon(100% 0, 0 50%, 100% 100%); transform: rotate(-18deg); }
-      .burst-l2 { left: 1%; top: 28px; width: 26px; height: 12px; clip-path: polygon(100% 0, 0 50%, 100% 100%); transform: rotate(10deg); }
-      .burst-r1 { right: 1.5%; top: 7px; width: 22px; height: 11px; clip-path: polygon(0 0, 100% 50%, 0 100%); transform: rotate(-24deg); }
-      .burst-r2 { right: 1%; top: 27px; width: 27px; height: 12px; clip-path: polygon(0 0, 100% 50%, 0 100%); transform: rotate(8deg); }
-      @media (max-width: 560px) {
-        .promo { padding: 9px 8px; }
-        .promo-stage { gap: 7px; }
-        .promo-offer { padding: 6px 8px 7px; border-radius: 8px; }
-        .promo-catalog { padding: 6px 9px 7px; }
-        .promo-big { -webkit-text-stroke-width: 1.2px; }
-        .burst-l1, .burst-l2, .burst-r1, .burst-r2 { display: none; }
-        .speed-tl1, .speed-br1 { width: 110px; }
-      }
-      @media (max-width: 380px) {
-        .promo-offer, .promo-catalog { font-size: 0.62rem; }
-        .promo-big { font-size: 1.65rem; }
-      }
+      .info-box .tagline { margin-top: 0; }
 
       /* ---------- Combo destacado ---------- */
       .combo {
@@ -1328,31 +1195,8 @@
     <div class="wrap">
       <header>
         <h1>Astuto <span class="accent">Veips</span></h1>
-        <p class="tagline">Catálogo de modelos y sabores disponibles. Elige el tuyo y pídelo por WhatsApp. 📲</p>
-        <p class="tagline-points">• Pago personal contra entrega: En efectivo o transferencia en todo Zapopan. ✅<br />• Envíos GRATIS a domicilio. 🚚<br />¿Estás fuera de Zapopan? Mándanos mensaje y organizamos tu envío. 📍💬</p>
-        <p class="head-note">Sin pago en línea: elige tu sabor y todo se coordina por mensaje.</p>
       </header>
 
-      <section class="promo" aria-label="Oferta especial: descuento de 30 pesos en todo el catálogo">
-        <span class="promo-speed speed-tl1" aria-hidden="true"></span>
-        <span class="promo-speed speed-tl2" aria-hidden="true"></span>
-        <span class="promo-speed speed-tl3" aria-hidden="true"></span>
-        <span class="promo-speed speed-br1" aria-hidden="true"></span>
-        <span class="promo-speed speed-br2" aria-hidden="true"></span>
-        <span class="promo-speed speed-br3" aria-hidden="true"></span>
-        <span class="promo-speed speed-bl1" aria-hidden="true"></span>
-        <span class="promo-speed speed-tr1" aria-hidden="true"></span>
-        <span class="promo-burst burst-l1" aria-hidden="true"></span>
-        <span class="promo-burst burst-l2" aria-hidden="true"></span>
-        <span class="promo-burst burst-r1" aria-hidden="true"></span>
-        <span class="promo-burst burst-r2" aria-hidden="true"></span>
-        <div class="promo-stage">
-          <div class="promo-offer">¡Oferta especial!</div>
-          <span class="promo-big">-$30</span>
-          <div class="promo-catalog">En todo el catálogo</div>
-          <svg class="promo-swoosh" viewBox="0 0 320 22" fill="none" aria-hidden="true" focusable="false"><path d="M6 17 C 92 4, 218 2, 314 11" stroke="#ffea00" stroke-width="7" stroke-linecap="round"/></svg>
-        </div>
-      </section>
 
       <main>
         <section class="section-block" id="vapes" aria-label="Veips">
@@ -1614,6 +1458,13 @@
           </div>
         </section>
       </main>
+
+
+      <section class="info-box" aria-label="Información de compra y envío">
+        <p class="tagline">Catálogo de modelos y sabores disponibles. Elige el tuyo y pídelo por WhatsApp. 📲</p>
+        <p class="tagline-points">• Pago personal contra entrega: En efectivo o transferencia en todo Zapopan. ✅<br />• Envíos GRATIS a domicilio. 🚚<br />¿Estás fuera de Zapopan? Mándanos mensaje y organizamos tu envío. 📍💬</p>
+        <p class="head-note">Sin pago en línea: elige tu sabor y todo se coordina por mensaje.</p>
+      </section>
 
       <footer>
         <p>Precios en pesos mexicanos (MXN).</p>
